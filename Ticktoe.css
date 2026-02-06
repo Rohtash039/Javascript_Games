@@ -1,0 +1,254 @@
+
+/* ---------- RESET ---------- */
+html {
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    background-color: #000;
+    color: #fff;
+    font-family: sans-serif;
+    user-select: none;
+}
+
+
+/* ---------- GAME POSITION ---------- */
+.game {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 450px;
+    height: 450px;
+    margin-left: -225px;
+    margin-top: -260px;
+}
+
+
+/* ---------- BOARD ---------- */
+.board {
+    width: 100%;
+    height: 100%;
+}
+
+.square {
+    float: left;
+    width: 33.3333%;
+    height: 33.3333%;
+    border-width: 4px;
+    border-color: #fff;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+/* Grid borders */
+.square.left   { clear: both; border-right-style: solid; }
+.square.right  { border-left-style: solid; }
+.square.top    { border-bottom-style: solid; }
+.square.bottom { border-top-style: solid; }
+
+
+/* ---------- RESTART LAYER ---------- */
+.restart {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;   /*  allow clicks to pass through */
+}
+
+
+
+/* ---------- SCORES POSITION ---------- */
+.scores {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 450px;
+    margin-left: -200px;
+    margin-top: 220px;
+    text-align: center;
+}
+
+
+/* ---------- TEXT STYLE ---------- */
+.scores p {
+    font: 20px "Raleway", sans-serif;
+    text-transform: uppercase;
+    display: inline-block;
+    margin: 0 10px;
+}
+
+
+/* ---------- SCORE NUMBER ---------- */
+.score {
+    display: block;
+    font-size: 40px;
+    margin-top: 6px;
+}
+
+
+/* ---------- SHOW/HIDE PLAYER LABELS ---------- */
+.scores.p1 .p2 { display: none; }
+
+
+/* Ensure square can center children */
+.square {
+    position: relative;
+}
+
+/* ----- BOARD SYMBOLS (BIG) ------ */
+.square .x,
+.square .o {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* BIG X */
+.square .x::before,
+.square .x::after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 18px;
+    background: #fff;
+    border-radius: 12px;
+    top: 50%;
+    left: 50%;
+    transform-origin: center;
+}
+
+.square .x::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.square .x::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* BIG O */
+.square .o {
+    width: 90px;
+    height: 90px;
+    border: 18px solid #fff;
+    border-radius: 50%;
+}
+
+
+/* ------ SCOREBOARD SYMBOLS — PERFECT INLINE ---- */
+
+.scores .x,
+.scores .o {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* small X */
+.scores .x {
+    width: 14px;
+    height: 14px;
+}
+
+.scores .x::before,
+.scores .x::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 14px;
+    background: #fff;
+    transform-origin: center;
+}
+
+.scores .x::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.scores .x::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* small O */
+.scores .o {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+
+
+
+
+
+/* ---------- SWAP BUTTON ---------- */
+.swap {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin-left: 10px;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.1s;
+}
+
+.swap:hover {
+    opacity: 1;
+}
+
+/* ------ WIN LINE ----- */
+.win-line {
+    position: absolute;
+    background: #fff;
+    height: 10px;
+    border-radius: 10px;
+    transform-origin: left center;
+    animation: drawLine 0.4s ease forwards;
+}
+
+@keyframes drawLine {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+/* ----- HOVER PREVIEW ----- */
+
+.square.preview-x::before,
+.square.preview-x::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.25); /* light transparent */
+    border-radius: 12px;
+    transform-origin: center;
+}
+
+.square.preview-x::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.square.preview-x::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.square.preview-o::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    height: 70%;
+    border: 18px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
